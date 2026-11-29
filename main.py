@@ -130,6 +130,19 @@ def factorial(n: int) -> int:
     return result
 
 
+def nth_fibonacci(n: int) -> int:
+    """Return the nth Fibonacci number, where nth_fibonacci(0) is 0 and nth_fibonacci(1) is 1.
+
+    Raises ValueError when n is negative.
+    """
+    if n < 0:
+        raise ValueError("Fibonacci index must be non-negative.")
+    previous, current = 0, 1
+    for _ in range(n):
+        previous, current = current, previous + current
+    return previous
+
+
 def digit_sum(n: int) -> int:
     """Return the sum of the decimal digits of n, ignoring its sign.
 
