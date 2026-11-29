@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, lcm, list_avg, list_max, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, lcm, list_avg, list_max, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -342,6 +342,16 @@ class ArithmeticTests(unittest.TestCase):
     def test_nth_fibonacci_negative_raises_value_error(self):
         with self.assertRaisesRegex(ValueError, "non-negative"):
             nth_fibonacci(-1)
+
+    def test_absolute_value_positive_and_zero(self):
+        self.assertEqual(absolute_value(5), 5)
+        self.assertEqual(absolute_value(0), 0)
+
+    def test_absolute_value_negative(self):
+        self.assertEqual(absolute_value(-7), 7)
+
+    def test_absolute_value_float(self):
+        self.assertEqual(absolute_value(-2.5), 2.5)
 
 
 if __name__ == "__main__":
