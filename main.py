@@ -169,6 +169,14 @@ def reverse_digits(n: int) -> int:
     return -reversed_value if n < 0 else reversed_value
 
 
+def absolute_value(n: float) -> float:
+    """Return the distance of n from zero, so negative inputs become positive.
+
+    absolute_value(0) returns 0, and absolute_value(-2.5) returns 2.5.
+    """
+    return n if n >= 0 else -n
+
+
 def sign(n: float) -> int:
     """Return -1 if n is negative, 1 if n is positive, and 0 if n is zero."""
     if n > 0:
