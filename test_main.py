@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, lcm, list_avg, list_max, list_min, multiply, reverse_digits, sign, subtract
+from main import add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, lcm, list_avg, list_max, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -329,6 +329,19 @@ class ArithmeticTests(unittest.TestCase):
     def test_is_odd_is_opposite_of_is_even(self):
         for n in (-3, -2, -1, 0, 1, 2, 3):
             self.assertEqual(is_odd(n), not is_even(n), n)
+
+    def test_nth_fibonacci_base_cases(self):
+        self.assertEqual(nth_fibonacci(0), 0)
+        self.assertEqual(nth_fibonacci(1), 1)
+
+    def test_nth_fibonacci_known_values(self):
+        self.assertEqual(nth_fibonacci(2), 1)
+        self.assertEqual(nth_fibonacci(10), 55)
+        self.assertEqual(nth_fibonacci(20), 6765)
+
+    def test_nth_fibonacci_negative_raises_value_error(self):
+        with self.assertRaisesRegex(ValueError, "non-negative"):
+            nth_fibonacci(-1)
 
 
 if __name__ == "__main__":
