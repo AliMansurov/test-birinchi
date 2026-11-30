@@ -84,6 +84,16 @@ def is_power_of_two(n: int) -> bool:
     return n > 0 and n & (n - 1) == 0
 
 
+def is_leap_year(year: int) -> bool:
+    """Return True if year is a leap year in the Gregorian calendar.
+
+    A year is a leap year when it is divisible by 4, except century years,
+    which must also be divisible by 400. So is_leap_year(2000) returns True,
+    and is_leap_year(1900) returns False.
+    """
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
 def gcd(a: int, b: int) -> int:
     """Return the greatest common divisor of two integers, always non-negative.
 
