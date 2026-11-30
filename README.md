@@ -12,7 +12,7 @@ The demo accepts two numbers and prints their sum, difference, product, and quot
 
 ## Run the tests
 
-The project uses Python's built-in `unittest`; no third-party packages are required. The tests live in `test_main.py` and cover the add, subtract, multiply, and divide helpers, including the divide-by-zero error, as well as `is_even`, `is_odd`, `list_max`, `list_min`, `list_avg`, `is_prime`, `is_perfect_square`, `gcd`, `lcm`, `clamp`, `factorial`, `digit_sum`, `sign`, `is_palindrome`, `is_power_of_two`, `count_digits`, and `reverse_digits`.
+The project uses Python's built-in `unittest`; no third-party packages are required. The tests live in `test_main.py` and cover the add, subtract, multiply, and divide helpers, including the divide-by-zero error, as well as `is_even`, `is_odd`, `list_max`, `list_min`, `list_avg`, `is_prime`, `is_perfect_square`, `gcd`, `lcm`, `clamp`, `factorial`, `nth_fibonacci`, `digit_sum`, `sign`, `is_palindrome`, `is_power_of_two`, `count_digits`, `reverse_digits`, and `absolute_value`.
 
 Run the tests from the repository root so that `test_main.py` can import `main.py`:
 
@@ -33,9 +33,11 @@ The helpers can be imported from `main.py`:
 - `lcm(a, b)` returns the least common multiple of two integers, always non-negative. If either input is `0`, the result is `0`. Negative inputs use their absolute values, so `lcm(-4, 6)` returns `12`. For example, `lcm(4, 6)` returns `12`.
 - `clamp(value, low, high)` limits `value` to the inclusive range `[low, high]`. Values below `low` return `low`, and values above `high` return `high`. It raises `ValueError` if `low` is greater than `high`. For example, `clamp(42, 0, 10)` returns `10`.
 - `factorial(n)` returns `n!` for a non-negative integer `n`, with `factorial(0)` equal to `1`. It raises `ValueError` if `n` is negative. For example, `factorial(5)` returns `120`.
+- `nth_fibonacci(n)` returns the nth Fibonacci number, where `nth_fibonacci(0)` is `0` and `nth_fibonacci(1)` is `1`. It raises `ValueError` if `n` is negative. For example, `nth_fibonacci(10)` returns `55`.
 - `digit_sum(n)` returns the sum of the decimal digits of the integer `n`, ignoring its sign. For example, `digit_sum(-907)` returns `16`, and `digit_sum(0)` returns `0`.
 - `count_digits(n)` returns the number of decimal digits in the integer `n`, ignoring its sign. Zero counts as one digit. For example, `count_digits(-907)` returns `3`, and `count_digits(0)` returns `1`.
 - `reverse_digits(n)` returns `n` with its decimal digits reversed, keeping the sign. Trailing zeros disappear from the result, so `reverse_digits(120)` returns `21` and `reverse_digits(-120)` returns `-21`.
+- `absolute_value(n)` returns the distance of `n` from zero. Negative inputs become positive, so `absolute_value(-2.5)` returns `2.5`, and `absolute_value(0)` returns `0`.
 - `sign(n)` returns `1` if `n` is positive, `-1` if `n` is negative, and `0` if `n` is zero. It works for floats as well as integers. For example, `sign(-2.5)` returns `-1`.
 - `list_max(values)` returns the largest value in a non-empty list. It raises `ValueError` if the list is empty. Zero is handled like any other value, so `list_max([-4, 0, -1])` returns `0`.
 - `list_min(values)` returns the smallest value in a non-empty list. It raises `ValueError` if the list is empty. Zero is handled like any other value, so `list_min([4, 0, 7])` returns `0`.
