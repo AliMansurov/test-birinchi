@@ -364,6 +364,14 @@ class ArithmeticTests(unittest.TestCase):
         self.assertTrue(is_leap_year(2024))
         self.assertFalse(is_leap_year(2023))
 
+    def test_is_leap_year_year_zero_is_leap(self):
+        self.assertTrue(is_leap_year(0))
+
+    def test_is_leap_year_year_before_four_year_boundary_is_not_leap(self):
+        self.assertFalse(is_leap_year(2025))
+        self.assertFalse(is_leap_year(2026))
+        self.assertFalse(is_leap_year(2027))
+
 
 if __name__ == "__main__":
     unittest.main()
