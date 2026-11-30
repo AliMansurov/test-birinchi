@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, lcm, list_avg, list_max, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, lcm, list_avg, list_max, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -352,6 +352,17 @@ class ArithmeticTests(unittest.TestCase):
 
     def test_absolute_value_float(self):
         self.assertEqual(absolute_value(-2.5), 2.5)
+
+    def test_is_leap_year_divisible_by_400_is_leap(self):
+        self.assertTrue(is_leap_year(2000))
+
+    def test_is_leap_year_century_not_divisible_by_400_is_not_leap(self):
+        self.assertFalse(is_leap_year(1900))
+        self.assertFalse(is_leap_year(2100))
+
+    def test_is_leap_year_ordinary_years(self):
+        self.assertTrue(is_leap_year(2024))
+        self.assertFalse(is_leap_year(2023))
 
 
 if __name__ == "__main__":
