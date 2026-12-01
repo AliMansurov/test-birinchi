@@ -94,6 +94,17 @@ def is_leap_year(year: int) -> bool:
     return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
 
 
+def is_triangular_number(n: int) -> bool:
+    """Return True if n equals k * (k + 1) / 2 for some non-negative integer k.
+
+    The triangular numbers start 0, 1, 3, 6, 10, 15. Negative integers are never
+    triangular numbers, so is_triangular_number(-1) returns False.
+    """
+    if n < 0:
+        return False
+    return is_perfect_square(8 * n + 1)
+
+
 def gcd(a: int, b: int) -> int:
     """Return the greatest common divisor of two integers, always non-negative.
 
