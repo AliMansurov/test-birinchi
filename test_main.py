@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, lcm, list_avg, list_max, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -371,6 +371,18 @@ class ArithmeticTests(unittest.TestCase):
         self.assertFalse(is_leap_year(2025))
         self.assertFalse(is_leap_year(2026))
         self.assertFalse(is_leap_year(2027))
+
+    def test_is_triangular_number_small_values(self):
+        for n in (0, 1, 3, 6, 10, 15):
+            self.assertTrue(is_triangular_number(n), n)
+
+    def test_is_triangular_number_non_triangular_values(self):
+        for n in (2, 4, 5, 7, 8, 14):
+            self.assertFalse(is_triangular_number(n), n)
+
+    def test_is_triangular_number_negative_is_false(self):
+        self.assertFalse(is_triangular_number(-1))
+        self.assertFalse(is_triangular_number(-6))
 
 
 if __name__ == "__main__":
