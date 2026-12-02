@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -113,6 +113,24 @@ class ArithmeticTests(unittest.TestCase):
     def test_list_avg_empty_raises_value_error(self):
         with self.assertRaisesRegex(ValueError, "empty list"):
             list_avg([])
+
+    def test_list_median_odd_count(self):
+        self.assertEqual(list_median([3, 1, 2]), 2)
+
+    def test_list_median_even_count_is_mean_of_middle_pair(self):
+        self.assertEqual(list_median([1, 2, 3, 4]), 2.5)
+
+    def test_list_median_unsorted_input(self):
+        self.assertEqual(list_median([9, -4, 7, 0, 3]), 3)
+
+    def test_list_median_does_not_modify_input(self):
+        values = [5, 1, 3]
+        list_median(values)
+        self.assertEqual(values, [5, 1, 3])
+
+    def test_list_median_empty_raises_value_error(self):
+        with self.assertRaisesRegex(ValueError, "empty list"):
+            list_median([])
 
     def test_is_prime_small_primes(self):
         for n in (2, 3, 5, 7, 11, 13):
