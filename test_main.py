@@ -372,6 +372,9 @@ class ArithmeticTests(unittest.TestCase):
         self.assertFalse(is_leap_year(2026))
         self.assertFalse(is_leap_year(2027))
 
+    def test_is_leap_year_century_divisible_by_400_far_future_is_leap(self):
+        self.assertTrue(is_leap_year(2400))
+
     def test_is_triangular_number_small_values(self):
         for n in (0, 1, 3, 6, 10, 15):
             self.assertTrue(is_triangular_number(n), n)
