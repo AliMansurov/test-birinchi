@@ -240,6 +240,22 @@ def list_avg(values: list[float]) -> float:
     return sum(values) / len(values)
 
 
+def list_median(values: list[float]) -> float:
+    """Return the median of a non-empty list as a float.
+
+    For an odd number of values, the middle value of the sorted list is returned.
+    For an even number of values, the mean of the two middle values is returned.
+    The input list is not modified. Raises ValueError when the list is empty.
+    """
+    if not values:
+        raise ValueError("Cannot take the median of an empty list.")
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    if len(ordered) % 2 == 1:
+        return float(ordered[middle])
+    return (ordered[middle - 1] + ordered[middle]) / 2
+
+
 if __name__ == "__main__":
     first = float(input("Enter the first number: "))
     second = float(input("Enter the second number: "))
