@@ -269,6 +269,12 @@ class ArithmeticTests(unittest.TestCase):
     def test_is_perfect_square_negative_is_false(self):
         self.assertFalse(is_perfect_square(-4))
 
+    def test_is_perfect_square_large_value_near_boundary(self):
+        root = 10**9
+        self.assertTrue(is_perfect_square(root * root))
+        self.assertFalse(is_perfect_square(root * root + 1))
+        self.assertFalse(is_perfect_square(root * root - 1))
+
     def test_sign_positive(self):
         self.assertEqual(sign(42), 1)
 
