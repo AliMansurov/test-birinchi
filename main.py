@@ -230,6 +230,16 @@ def list_min(values: list[float]) -> float:
     return min(values)
 
 
+def list_range(values: list[float]) -> float:
+    """Return the difference between the largest and smallest values in a non-empty list.
+
+    A single-element list has a range of 0. Raises ValueError when the list is empty.
+    """
+    if not values:
+        raise ValueError("Cannot take the range of an empty list.")
+    return max(values) - min(values)
+
+
 def list_avg(values: list[float]) -> float:
     """Return the arithmetic mean of a non-empty list as a float.
 
