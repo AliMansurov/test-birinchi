@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_range, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -94,6 +94,22 @@ class ArithmeticTests(unittest.TestCase):
     def test_list_min_empty_raises_value_error(self):
         with self.assertRaisesRegex(ValueError, "empty list"):
             list_min([])
+
+    def test_list_range_basic(self):
+        self.assertEqual(list_range([3, 9, -2]), 11)
+
+    def test_list_range_single_element_is_zero(self):
+        self.assertEqual(list_range([7]), 0)
+
+    def test_list_range_all_negative(self):
+        self.assertEqual(list_range([-7, -3, -9]), 6)
+
+    def test_list_range_duplicate_values(self):
+        self.assertEqual(list_range([4, 4, 4]), 0)
+
+    def test_list_range_empty_raises_value_error(self):
+        with self.assertRaisesRegex(ValueError, "empty list"):
+            list_range([])
 
     def test_list_avg(self):
         self.assertEqual(list_avg([2, 4, 6]), 4)
