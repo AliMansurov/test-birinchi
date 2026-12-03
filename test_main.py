@@ -411,6 +411,14 @@ class ArithmeticTests(unittest.TestCase):
         self.assertFalse(is_triangular_number(-1))
         self.assertFalse(is_triangular_number(-6))
 
+    def test_is_triangular_number_larger_values(self):
+        self.assertTrue(is_triangular_number(55))
+        self.assertTrue(is_triangular_number(4950))
+        self.assertTrue(is_triangular_number(5050))
+
+    def test_is_triangular_number_near_miss_above_triangular_value(self):
+        self.assertFalse(is_triangular_number(5051))
+
 
 if __name__ == "__main__":
     unittest.main()
