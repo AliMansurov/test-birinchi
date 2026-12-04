@@ -64,6 +64,22 @@ def is_perfect_square(n: int) -> bool:
     return root * root == n
 
 
+def is_perfect_cube(n: int) -> bool:
+    """Return True if the integer n is the cube of an integer.
+
+    Zero counts as a perfect cube, and negative cubes are included, so
+    is_perfect_cube(-8) returns True while is_perfect_cube(-2) returns False.
+    """
+    if n == 0:
+        return True
+    root = round(abs(n) ** (1 / 3))
+    while root**3 < abs(n):
+        root += 1
+    while root**3 > abs(n):
+        root -= 1
+    return root**3 == abs(n)
+
+
 def is_palindrome(n: int) -> bool:
     """Return True if the decimal digits of the integer n read the same both ways.
 
