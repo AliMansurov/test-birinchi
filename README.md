@@ -12,7 +12,7 @@ The demo accepts two numbers and prints their sum, difference, product, and quot
 
 ## Run the tests
 
-The project uses Python's built-in `unittest`; no third-party packages are required. The tests live in `test_main.py` and cover the add, subtract, multiply, and divide helpers, including the divide-by-zero error, as well as `is_even`, `is_odd`, `list_max`, `list_min`, `list_avg`, `list_median`, `is_prime`, `is_perfect_square`, `gcd`, `lcm`, `clamp`, `factorial`, `nth_fibonacci`, `digit_sum`, `sign`, `is_palindrome`, `is_power_of_two`, `count_digits`, `reverse_digits`, `absolute_value`, `is_leap_year`, and `is_triangular_number`.
+The project uses Python's built-in `unittest`; no third-party packages are required. The tests live in `test_main.py` and cover the add, subtract, multiply, and divide helpers, including the divide-by-zero error, as well as `is_even`, `is_odd`, `list_max`, `list_min`, `list_range`, `list_avg`, `list_median`, `is_prime`, `is_perfect_square`, `gcd`, `lcm`, `clamp`, `factorial`, `nth_fibonacci`, `digit_sum`, `sign`, `is_palindrome`, `is_power_of_two`, `count_digits`, `reverse_digits`, `absolute_value`, `is_leap_year`, and `is_triangular_number`.
 
 Run the tests from the repository root so that `test_main.py` can import `main.py`:
 
@@ -43,6 +43,7 @@ The helpers can be imported from `main.py`:
 - `sign(n)` returns `1` if `n` is positive, `-1` if `n` is negative, and `0` if `n` is zero. It works for floats as well as integers. For example, `sign(-2.5)` returns `-1`.
 - `list_max(values)` returns the largest value in a non-empty list. It raises `ValueError` if the list is empty. Zero is handled like any other value, so `list_max([-4, 0, -1])` returns `0`.
 - `list_min(values)` returns the smallest value in a non-empty list. It raises `ValueError` if the list is empty. Zero is handled like any other value, so `list_min([4, 0, 7])` returns `0`.
+- `list_range(values)` returns the difference between the largest and smallest values in a non-empty list. A single-element list has a range of `0`. It raises `ValueError` if the list is empty. For example, `list_range([3, 9, -2])` returns `11`.
 - `list_avg(values)` returns the arithmetic mean of a non-empty list as a float. It raises `ValueError` if the list is empty. For example, `list_avg([1, 2])` returns `1.5`.
 - `list_median(values)` returns the median of a non-empty list as a float. For an odd number of values it returns the middle value of the sorted list, and for an even number it returns the mean of the two middle values. The input list is not modified. It raises `ValueError` if the list is empty. For example, `list_median([1, 2, 3, 4])` returns `2.5`.
 
