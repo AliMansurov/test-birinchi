@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_range, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_cube, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_range, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -290,6 +290,25 @@ class ArithmeticTests(unittest.TestCase):
         self.assertTrue(is_perfect_square(root * root))
         self.assertFalse(is_perfect_square(root * root + 1))
         self.assertFalse(is_perfect_square(root * root - 1))
+
+    def test_is_perfect_cube_zero_and_one(self):
+        self.assertTrue(is_perfect_cube(0))
+        self.assertTrue(is_perfect_cube(1))
+
+    def test_is_perfect_cube_true_for_cubes(self):
+        self.assertTrue(is_perfect_cube(8))
+        self.assertTrue(is_perfect_cube(27))
+        self.assertTrue(is_perfect_cube(1000))
+
+    def test_is_perfect_cube_false_for_non_cubes(self):
+        self.assertFalse(is_perfect_cube(2))
+        self.assertFalse(is_perfect_cube(26))
+        self.assertFalse(is_perfect_cube(28))
+
+    def test_is_perfect_cube_negative_cubes_are_true(self):
+        self.assertTrue(is_perfect_cube(-8))
+        self.assertTrue(is_perfect_cube(-27))
+        self.assertFalse(is_perfect_cube(-2))
 
     def test_sign_positive(self):
         self.assertEqual(sign(42), 1)
