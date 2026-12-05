@@ -12,7 +12,7 @@ The demo accepts two numbers and prints their sum, difference, product, and quot
 
 ## Run the tests
 
-The project uses Python's built-in `unittest`; no third-party packages are required. The tests live in `test_main.py` and cover the add, subtract, multiply, and divide helpers, including the divide-by-zero error, as well as `is_even`, `is_odd`, `list_max`, `list_min`, `list_range`, `list_avg`, `list_median`, `is_prime`, `is_perfect_square`, `gcd`, `lcm`, `clamp`, `factorial`, `nth_fibonacci`, `digit_sum`, `sign`, `is_palindrome`, `is_power_of_two`, `count_digits`, `reverse_digits`, `absolute_value`, `is_leap_year`, and `is_triangular_number`.
+The project uses Python's built-in `unittest`; no third-party packages are required. The tests live in `test_main.py` and cover the add, subtract, multiply, and divide helpers, including the divide-by-zero error, as well as `is_even`, `is_odd`, `list_max`, `list_min`, `list_range`, `list_avg`, `list_median`, `is_prime`, `is_perfect_square`, `is_perfect_cube`, `gcd`, `lcm`, `clamp`, `factorial`, `nth_fibonacci`, `digit_sum`, `sign`, `is_palindrome`, `is_power_of_two`, `count_digits`, `reverse_digits`, `absolute_value`, `is_leap_year`, and `is_triangular_number`.
 
 Run the tests from the repository root so that `test_main.py` can import `main.py`:
 
@@ -27,6 +27,7 @@ The helpers can be imported from `main.py`:
 - `is_odd(n)` returns `True` when the integer `n` is not divisible by 2. This includes negative integers, so `is_odd(-3)` returns `True`. Zero is not odd, so `is_odd(0)` returns `False`.
 - `is_prime(n)` returns `True` when the integer `n` is a prime number. Numbers less than 2, including negatives, `0`, and `1`, return `False`. For example, `is_prime(97)` returns `True` and `is_prime(49)` returns `False`.
 - `is_perfect_square(n)` returns `True` when the integer `n` is the square of an integer. Zero counts as a perfect square, and negative integers always return `False`. For example, `is_perfect_square(144)` returns `True` and `is_perfect_square(145)` returns `False`.
+- `is_perfect_cube(n)` returns `True` when the integer `n` is the cube of an integer. Zero counts as a perfect cube, and negative cubes count too, so `is_perfect_cube(-8)` returns `True`. For example, `is_perfect_cube(27)` returns `True` and `is_perfect_cube(26)` returns `False`.
 - `is_palindrome(n)` returns `True` when the decimal digits of the integer `n` read the same forwards and backwards. Negative integers always return `False`, so `is_palindrome(-121)` returns `False`. For example, `is_palindrome(12321)` returns `True` and `is_palindrome(123)` returns `False`.
 - `is_power_of_two(n)` returns `True` when the integer `n` is a positive power of two, such as `1`, `2`, `4`, or `1024`. Zero and negative integers return `False`. For example, `is_power_of_two(1024)` returns `True` and `is_power_of_two(10)` returns `False`.
 - `is_leap_year(year)` returns `True` when the Gregorian calendar year is a leap year. A year is a leap year when it is divisible by 4, except century years, which must also be divisible by 400. For example, `is_leap_year(2000)` returns `True`, and `is_leap_year(1900)` returns `False`.
