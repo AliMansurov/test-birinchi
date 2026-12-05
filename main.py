@@ -256,6 +256,14 @@ def list_range(values: list[float]) -> float:
     return max(values) - min(values)
 
 
+def list_sum(values: list[float]) -> float:
+    """Return the sum of the values in a list, with an empty list summing to 0.
+
+    Unlike the other list helpers, an empty list is not an error here.
+    """
+    return sum(values)
+
+
 def list_avg(values: list[float]) -> float:
     """Return the arithmetic mean of a non-empty list as a float.
 
