@@ -264,6 +264,18 @@ def list_sum(values: list[float]) -> float:
     return sum(values)
 
 
+def list_product(values: list[float]) -> float:
+    """Return the product of the values in a list, with an empty list giving 1.
+
+    The empty product is 1, so list_product([]) returns 1. A zero in the list
+    makes the product 0. Unlike the other list helpers, an empty list is not an error.
+    """
+    product = 1
+    for value in values:
+        product *= value
+    return product
+
+
 def list_avg(values: list[float]) -> float:
     """Return the arithmetic mean of a non-empty list as a float.
 
