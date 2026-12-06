@@ -382,6 +382,13 @@ class ArithmeticTests(unittest.TestCase):
         for n in (3, 6, 10, 1023):
             self.assertFalse(is_power_of_two(n), n)
 
+    def test_is_power_of_two_large_power_is_true(self):
+        self.assertTrue(is_power_of_two(2**60))
+
+    def test_is_power_of_two_near_miss_around_large_power(self):
+        self.assertFalse(is_power_of_two(2**60 + 1))
+        self.assertFalse(is_power_of_two(2**60 - 1))
+
     def test_is_power_of_two_zero_is_false(self):
         self.assertFalse(is_power_of_two(0))
 
