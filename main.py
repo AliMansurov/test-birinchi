@@ -276,6 +276,14 @@ def list_product(values: list[float]) -> float:
     return product
 
 
+def count_positive(values: list[float]) -> int:
+    """Return how many values in a list are strictly greater than zero.
+
+    Zero and negative values are not counted, and an empty list returns 0.
+    """
+    return sum(1 for value in values if value > 0)
+
+
 def list_avg(values: list[float]) -> float:
     """Return the arithmetic mean of a non-empty list as a float.
 
