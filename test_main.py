@@ -257,6 +257,10 @@ class ArithmeticTests(unittest.TestCase):
     def test_lcm_is_symmetric(self):
         self.assertEqual(lcm(21, 6), lcm(6, 21))
 
+    def test_gcd_lcm_product_identity_across_signs(self):
+        for a, b in ((12, 18), (-12, 18), (-4, -6), (0, 9), (21, 6)):
+            self.assertEqual(gcd(a, b) * lcm(a, b), abs(a * b), (a, b))
+
     def test_clamp_value_inside_range(self):
         self.assertEqual(clamp(5, 0, 10), 5)
 
