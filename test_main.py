@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import absolute_value, add, clamp, count_digits, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_cube, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_product, list_range, list_sum, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, count_positive, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_cube, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_product, list_range, list_sum, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -140,6 +140,18 @@ class ArithmeticTests(unittest.TestCase):
 
     def test_list_product_float_values(self):
         self.assertAlmostEqual(list_product([0.5, 4]), 2.0)
+
+    def test_count_positive_mixed_values(self):
+        self.assertEqual(count_positive([3, -1, 0, 7, -4]), 2)
+
+    def test_count_positive_empty_list_is_zero(self):
+        self.assertEqual(count_positive([]), 0)
+
+    def test_count_positive_zero_and_negatives_only_is_zero(self):
+        self.assertEqual(count_positive([0, -2, -9, 0]), 0)
+
+    def test_count_positive_float_values(self):
+        self.assertEqual(count_positive([0.001, -0.001, 2.5]), 2)
 
     def test_list_avg(self):
         self.assertEqual(list_avg([2, 4, 6]), 4)
