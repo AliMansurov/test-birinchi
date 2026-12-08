@@ -284,6 +284,14 @@ def count_positive(values: list[float]) -> int:
     return sum(1 for value in values if value > 0)
 
 
+def count_negative(values: list[float]) -> int:
+    """Return how many values in a list are strictly less than zero.
+
+    Zero and positive values are not counted, and an empty list returns 0.
+    """
+    return sum(1 for value in values if value < 0)
+
+
 def list_avg(values: list[float]) -> float:
     """Return the arithmetic mean of a non-empty list as a float.
 
