@@ -300,6 +300,14 @@ def count_zero(values: list[float]) -> int:
     return sum(1 for value in values if value == 0)
 
 
+def count_nonzero(values: list[float]) -> int:
+    """Return how many values in a list are not zero.
+
+    Zero values are not counted, and an empty list returns 0.
+    """
+    return len(values) - count_zero(values)
+
+
 def list_avg(values: list[float]) -> float:
     """Return the arithmetic mean of a non-empty list as a float.
 
