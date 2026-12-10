@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import absolute_value, add, clamp, count_digits, count_negative, count_nonzero, count_positive, count_zero, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_cube, is_perfect_square, is_power_of_two, is_prime, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_product, list_range, list_sum, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, count_negative, count_nonzero, count_positive, count_zero, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_cube, is_perfect_square, is_power_of_two, is_prime, is_sorted, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_product, list_range, list_sum, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -182,6 +182,24 @@ class ArithmeticTests(unittest.TestCase):
 
     def test_count_nonzero_all_zero_is_zero(self):
         self.assertEqual(count_nonzero([0, 0, 0]), 0)
+
+    def test_is_sorted_ascending_list(self):
+        self.assertTrue(is_sorted([1, 2, 3, 4]))
+
+    def test_is_sorted_unordered_list(self):
+        self.assertFalse(is_sorted([2, 1]))
+        self.assertFalse(is_sorted([1, 3, 2]))
+
+    def test_is_sorted_allows_equal_neighbours(self):
+        self.assertTrue(is_sorted([1, 1, 2, 2]))
+
+    def test_is_sorted_empty_and_single_element_are_sorted(self):
+        self.assertTrue(is_sorted([]))
+        self.assertTrue(is_sorted([7]))
+
+    def test_is_sorted_negative_and_float_values(self):
+        self.assertTrue(is_sorted([-3, -1, 0.5, 2.5]))
+        self.assertFalse(is_sorted([-1, -3]))
 
     def test_list_avg(self):
         self.assertEqual(list_avg([2, 4, 6]), 4)
