@@ -308,6 +308,16 @@ def count_nonzero(values: list[float]) -> int:
     return len(values) - count_zero(values)
 
 
+def is_sorted(values: list[float]) -> bool:
+    """Return True if the values are in non-decreasing order.
+
+    An empty list or a single-element list is sorted. Equal neighbours are
+    allowed, so is_sorted([1, 1, 2]) returns True, while is_sorted([2, 1])
+    returns False.
+    """
+    return all(a <= b for a, b in zip(values, values[1:]))
+
+
 def list_avg(values: list[float]) -> float:
     """Return the arithmetic mean of a non-empty list as a float.
 
