@@ -316,6 +316,14 @@ def count_even(values: list[int]) -> int:
     return sum(1 for value in values if is_even(value))
 
 
+def count_odd(values: list[int]) -> int:
+    """Return how many integers in a list are odd.
+
+    Negative odd integers are counted, zero is not counted, and an empty list returns 0.
+    """
+    return sum(1 for value in values if is_odd(value))
+
+
 def is_sorted(values: list[float]) -> bool:
     """Return True if the values are in non-decreasing order.
 
