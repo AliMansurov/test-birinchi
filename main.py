@@ -308,6 +308,14 @@ def count_nonzero(values: list[float]) -> int:
     return len(values) - count_zero(values)
 
 
+def count_even(values: list[int]) -> int:
+    """Return how many integers in a list are even.
+
+    Negative even integers are counted, and an empty list returns 0.
+    """
+    return sum(1 for value in values if is_even(value))
+
+
 def is_sorted(values: list[float]) -> bool:
     """Return True if the values are in non-decreasing order.
 
