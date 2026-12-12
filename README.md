@@ -12,7 +12,7 @@ The demo accepts two numbers and prints their sum, difference, product, and quot
 
 ## Run the tests
 
-The project uses Python's built-in `unittest`; no third-party packages are required. The tests live in `test_main.py` and cover the add, subtract, multiply, and divide helpers, including the divide-by-zero error, as well as `is_even`, `is_odd`, `list_max`, `list_min`, `list_range`, `list_sum`, `list_product`, `count_positive`, `count_negative`, `count_zero`, `count_nonzero`, `is_sorted`, `list_avg`, `list_median`, `is_prime`, `is_perfect_square`, `is_perfect_cube`, `gcd`, `lcm`, `clamp`, `factorial`, `nth_fibonacci`, `digit_sum`, `sign`, `is_palindrome`, `is_power_of_two`, `count_digits`, `reverse_digits`, `absolute_value`, `is_leap_year`, and `is_triangular_number`.
+The project uses Python's built-in `unittest`; no third-party packages are required. The tests live in `test_main.py` and cover the add, subtract, multiply, and divide helpers, including the divide-by-zero error, as well as `is_even`, `is_odd`, `list_max`, `list_min`, `list_range`, `list_sum`, `list_product`, `count_positive`, `count_negative`, `count_zero`, `count_nonzero`, `count_even`, `count_odd`, `count_prime`, `is_sorted`, `list_avg`, `list_median`, `is_prime`, `is_perfect_square`, `is_perfect_cube`, `gcd`, `lcm`, `clamp`, `factorial`, `nth_fibonacci`, `digit_sum`, `sign`, `is_palindrome`, `is_power_of_two`, `count_digits`, `reverse_digits`, `absolute_value`, `is_leap_year`, and `is_triangular_number`.
 
 Run the tests from the repository root so that `test_main.py` can import `main.py`:
 
@@ -51,6 +51,8 @@ The helpers can be imported from `main.py`:
 - `count_negative(values)` returns how many values in a list are strictly less than zero. Zero and positive values are not counted, and an empty list returns `0`. For example, `count_negative([3, -1, 0, 7, -4])` returns `2`.
 - `count_zero(values)` returns how many values in a list are exactly zero. Positive and negative values are not counted, and an empty list returns `0`. For example, `count_zero([3, -1, 0, 7, 0])` returns `2`.
 - `count_nonzero(values)` returns how many values in a list are not zero. Zero values are not counted, and an empty list returns `0`. For example, `count_nonzero([3, -1, 0, 7, 0])` returns `3`.
+- `count_even(values)` returns how many integers in a list are even. Negative even integers are counted, and an empty list returns `0`. For example, `count_even([1, 2, 3, 4, 5, 6])` returns `3`.
+- `count_odd(values)` returns how many integers in a list are odd. Negative odd integers are counted, zero is not counted, and an empty list returns `0`. For example, `count_odd([-3, -1, 0, 5])` returns `3`.
 - `is_sorted(values)` returns `True` when the values are in non-decreasing order. An empty or single-element list is sorted, and equal neighbours are allowed. For example, `is_sorted([1, 1, 2])` returns `True`, and `is_sorted([2, 1])` returns `False`.
 - `list_avg(values)` returns the arithmetic mean of a non-empty list as a float. It raises `ValueError` if the list is empty. For example, `list_avg([1, 2])` returns `1.5`.
 - `list_median(values)` returns the median of a non-empty list as a float. For an odd number of values it returns the middle value of the sorted list, and for an even number it returns the mean of the two middle values. The input list is not modified. It raises `ValueError` if the list is empty. For example, `list_median([1, 2, 3, 4])` returns `2.5`.
