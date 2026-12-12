@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import absolute_value, add, clamp, count_digits, count_even, count_negative, count_nonzero, count_odd, count_positive, count_zero, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_cube, is_perfect_square, is_power_of_two, is_prime, is_sorted, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_product, list_range, list_sum, multiply, nth_fibonacci, reverse_digits, sign, subtract
+from main import absolute_value, add, clamp, count_digits, count_even, count_negative, count_nonzero, count_odd, count_positive, count_prime, count_zero, digit_sum, divide, factorial, gcd, is_even, is_leap_year, is_odd, is_palindrome, is_perfect_cube, is_perfect_square, is_power_of_two, is_prime, is_sorted, is_triangular_number, lcm, list_avg, list_max, list_median, list_min, list_product, list_range, list_sum, multiply, nth_fibonacci, reverse_digits, sign, subtract
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -206,6 +206,18 @@ class ArithmeticTests(unittest.TestCase):
 
     def test_count_odd_counts_negative_odds_and_excludes_zero(self):
         self.assertEqual(count_odd([-3, -1, 0, 5]), 3)
+
+    def test_count_prime_mixed_values(self):
+        self.assertEqual(count_prime([2, 4, 7, 9, 11]), 3)
+
+    def test_count_prime_empty_list_is_zero(self):
+        self.assertEqual(count_prime([]), 0)
+
+    def test_count_prime_excludes_negatives_zero_and_one(self):
+        self.assertEqual(count_prime([-7, -2, 0, 1]), 0)
+
+    def test_count_prime_all_composite_is_zero(self):
+        self.assertEqual(count_prime([4, 6, 8, 9, 49]), 0)
 
     def test_is_sorted_ascending_list(self):
         self.assertTrue(is_sorted([1, 2, 3, 4]))
