@@ -219,6 +219,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_count_prime_all_composite_is_zero(self):
         self.assertEqual(count_prime([4, 6, 8, 9, 49]), 0)
 
+    def test_count_prime_counts_duplicate_primes_each_time(self):
+        self.assertEqual(count_prime([3, 3, 5, 5, 5]), 5)
+
     def test_is_sorted_ascending_list(self):
         self.assertTrue(is_sorted([1, 2, 3, 4]))
 
