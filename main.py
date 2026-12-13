@@ -332,6 +332,15 @@ def count_prime(values: list[int]) -> int:
     return sum(1 for value in values if is_prime(value))
 
 
+def count_composite(values: list[int]) -> int:
+    """Return how many integers in a list are composite.
+
+    A composite is an integer greater than 1 that is not prime, so negative
+    integers, 0, 1, and primes are not counted. An empty list returns 0.
+    """
+    return sum(1 for value in values if value > 1 and not is_prime(value))
+
+
 def is_sorted(values: list[float]) -> bool:
     """Return True if the values are in non-decreasing order.
 
