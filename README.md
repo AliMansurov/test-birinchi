@@ -59,6 +59,10 @@ The helpers can be imported from `main.py`:
 - `list_avg(values)` returns the arithmetic mean of a non-empty list as a float. It raises `ValueError` if the list is empty. For example, `list_avg([1, 2])` returns `1.5`.
 - `list_median(values)` returns the median of a non-empty list as a float. For an odd number of values it returns the middle value of the sorted list, and for an even number it returns the mean of the two middle values. The input list is not modified. It raises `ValueError` if the list is empty. For example, `list_median([1, 2, 3, 4])` returns `2.5`.
 
+## Contributing
+
+See `CONTRIBUTING.md` for the contribution guidelines, including running the tests and keeping each change focused.
+
 ## Daily scripts
 
 Small daily example scripts are stored as `daily_script_YYYYMMDD.py` at the repository root. Each one prints a greeting with its date when run directly, for example `python daily_script_20261027.py`.
