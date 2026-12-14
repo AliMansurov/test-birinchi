@@ -315,6 +315,11 @@ class ArithmeticTests(unittest.TestCase):
     def test_is_prime_larger_prime(self):
         self.assertTrue(is_prime(97))
 
+    def test_is_prime_two_is_the_only_even_prime(self):
+        self.assertTrue(is_prime(2))
+        self.assertFalse(is_prime(4))
+        self.assertFalse(is_prime(100))
+
     def test_gcd_basic(self):
         self.assertEqual(gcd(12, 18), 6)
 
