@@ -57,7 +57,7 @@ The helpers can be imported from `main.py`:
 - `count_composite(values)` returns how many integers in a list are composite. Negative integers, `0`, `1`, and primes are not counted, and an empty list returns `0`. For example, `count_composite([2, 4, 7, 9, 11])` returns `2`.
 - `is_sorted(values)` returns `True` when the values are in non-decreasing order. An empty or single-element list is sorted, and equal neighbours are allowed. For example, `is_sorted([1, 1, 2])` returns `True`, and `is_sorted([2, 1])` returns `False`.
 - `list_avg(values)` returns the arithmetic mean of a non-empty list as a float. It raises `ValueError` if the list is empty. For example, `list_avg([1, 2])` returns `1.5`.
-- `list_median(values)` returns the median of a non-empty list as a float. For an odd number of values it returns the middle value of the sorted list, and for an even number it returns the mean of the two middle values. The input list is not modified. It raises `ValueError` if the list is empty. For example, `list_median([1, 2, 3, 4])` returns `2.5`.
+- `list_median(values)` returns the median of a non-empty list as a float. For an odd number of values it returns the middle value of the sorted list, and for an even number it returns the mean of the two middle values. A single-element list returns that one value as a float. The input list is not modified. It raises `ValueError` if the list is empty. For example, `list_median([1, 2, 3, 4])` returns `2.5`.
 
 ## Contributing
 
