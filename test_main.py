@@ -297,6 +297,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_list_median_all_negative_values(self):
         self.assertEqual(list_median([-9, -1, -4]), -4)
 
+    def test_list_median_even_count_of_negative_values(self):
+        self.assertEqual(list_median([-4, -3, -2, -1]), -2.5)
+
     def test_list_median_empty_raises_value_error(self):
         with self.assertRaisesRegex(ValueError, "empty list"):
             list_median([])
