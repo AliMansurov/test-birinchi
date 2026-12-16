@@ -494,6 +494,9 @@ class ArithmeticTests(unittest.TestCase):
         self.assertEqual(sign(0.001), 1)
         self.assertEqual(sign(-2.5), -1)
 
+    def test_sign_large_negative_integer(self):
+        self.assertEqual(sign(-(10**12)), -1)
+
     def test_is_palindrome_single_digits_and_zero(self):
         self.assertTrue(is_palindrome(0))
         self.assertTrue(is_palindrome(7))
