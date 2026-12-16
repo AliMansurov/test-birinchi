@@ -434,6 +434,10 @@ class ArithmeticTests(unittest.TestCase):
     def test_digit_sum_single_digit(self):
         self.assertEqual(digit_sum(7), 7)
 
+    def test_digit_sum_large_number(self):
+        self.assertEqual(digit_sum(10**15), 1)
+        self.assertEqual(digit_sum(2**100), 115)
+
     def test_is_perfect_square_zero_and_one(self):
         self.assertTrue(is_perfect_square(0))
         self.assertTrue(is_perfect_square(1))
