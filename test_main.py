@@ -352,6 +352,10 @@ class ArithmeticTests(unittest.TestCase):
     def test_gcd_is_symmetric(self):
         self.assertEqual(gcd(54, 24), gcd(24, 54))
 
+    def test_gcd_large_integers(self):
+        self.assertEqual(gcd(2**40, 6**20), 2**20)
+        self.assertEqual(gcd(10**18, 10**12), 10**12)
+
     def test_lcm_basic(self):
         self.assertEqual(lcm(4, 6), 12)
 
