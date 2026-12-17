@@ -579,6 +579,10 @@ class ArithmeticTests(unittest.TestCase):
         for n in (-3, -2, -1, 0, 1, 2, 3):
             self.assertEqual(is_odd(n), not is_even(n), n)
 
+    def test_is_odd_large_integers(self):
+        self.assertTrue(is_odd(1000001))
+        self.assertFalse(is_odd(1000000))
+
     def test_nth_fibonacci_base_cases(self):
         self.assertEqual(nth_fibonacci(0), 0)
         self.assertEqual(nth_fibonacci(1), 1)
