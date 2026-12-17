@@ -380,6 +380,10 @@ class ArithmeticTests(unittest.TestCase):
     def test_lcm_is_symmetric(self):
         self.assertEqual(lcm(21, 6), lcm(6, 21))
 
+    def test_lcm_large_integers(self):
+        self.assertEqual(lcm(10**9, 2**10), 2**9 * 10**9)
+        self.assertEqual(lcm(2**40, 6**20), 2**40 * 3**20)
+
     def test_gcd_lcm_product_identity_across_signs(self):
         for a, b in ((12, 18), (-12, 18), (-4, -6), (0, 9), (21, 6)):
             self.assertEqual(gcd(a, b) * lcm(a, b), abs(a * b), (a, b))
