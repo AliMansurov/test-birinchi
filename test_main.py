@@ -614,6 +614,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_absolute_value_float(self):
         self.assertEqual(absolute_value(-2.5), 2.5)
 
+    def test_absolute_value_large_negative_integer(self):
+        self.assertEqual(absolute_value(-(10**18)), 10**18)
+
     def test_is_leap_year_divisible_by_400_is_leap(self):
         self.assertTrue(is_leap_year(2000))
 
