@@ -577,6 +577,10 @@ class ArithmeticTests(unittest.TestCase):
     def test_count_digits_single_digit(self):
         self.assertEqual(count_digits(7), 1)
 
+    def test_count_digits_large_numbers(self):
+        self.assertEqual(count_digits(10**18), 19)
+        self.assertEqual(count_digits(-(2**100)), 31)
+
     def test_reverse_digits_drops_trailing_zeros(self):
         self.assertEqual(reverse_digits(120), 21)
 
