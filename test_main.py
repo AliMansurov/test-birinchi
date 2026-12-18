@@ -493,6 +493,12 @@ class ArithmeticTests(unittest.TestCase):
         self.assertFalse(is_perfect_cube(root**3 + 1))
         self.assertFalse(is_perfect_cube(root**3 - 1))
 
+    def test_is_perfect_cube_large_negative_boundary(self):
+        root = 10**6
+        self.assertTrue(is_perfect_cube(-(root**3)))
+        self.assertFalse(is_perfect_cube(-(root**3 + 1)))
+        self.assertFalse(is_perfect_cube(-(root**3 - 1)))
+
     def test_sign_positive(self):
         self.assertEqual(sign(42), 1)
 
