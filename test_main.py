@@ -468,6 +468,11 @@ class ArithmeticTests(unittest.TestCase):
         self.assertFalse(is_perfect_square(root * root + 1))
         self.assertFalse(is_perfect_square(root * root - 1))
 
+    def test_is_perfect_square_larger_value_near_boundary(self):
+        root = 10**12
+        self.assertTrue(is_perfect_square(root * root))
+        self.assertFalse(is_perfect_square(root * root + 2))
+
     def test_is_perfect_cube_zero_and_one(self):
         self.assertTrue(is_perfect_cube(0))
         self.assertTrue(is_perfect_cube(1))
