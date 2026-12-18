@@ -593,6 +593,10 @@ class ArithmeticTests(unittest.TestCase):
     def test_reverse_digits_zero_is_zero(self):
         self.assertEqual(reverse_digits(0), 0)
 
+    def test_reverse_digits_large_number(self):
+        self.assertEqual(reverse_digits(123456789012), 210987654321)
+        self.assertEqual(reverse_digits(-1000000000001), -1000000000001)
+
     def test_is_odd_positive_and_negative(self):
         self.assertTrue(is_odd(3))
         self.assertTrue(is_odd(-3))
