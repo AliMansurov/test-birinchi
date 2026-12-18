@@ -535,6 +535,10 @@ class ArithmeticTests(unittest.TestCase):
         self.assertTrue(is_palindrome(88))
         self.assertFalse(is_palindrome(1220))
 
+    def test_is_palindrome_large_numbers(self):
+        self.assertTrue(is_palindrome(10**20 + 1))
+        self.assertFalse(is_palindrome(10**20 + 2))
+
     def test_is_power_of_two_true_for_powers(self):
         for n in (1, 2, 4, 8, 1024):
             self.assertTrue(is_power_of_two(n), n)
