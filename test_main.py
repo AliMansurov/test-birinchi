@@ -168,6 +168,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_count_negative_float_values(self):
         self.assertEqual(count_negative([-0.001, 0.001, -2.5]), 2)
 
+    def test_count_negative_large_integers(self):
+        self.assertEqual(count_negative([-(10**18), 10**18, -(2**60)]), 2)
+
     def test_count_zero_mixed_values(self):
         self.assertEqual(count_zero([3, -1, 0, 7, 0]), 2)
 
