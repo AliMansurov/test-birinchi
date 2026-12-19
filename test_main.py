@@ -180,6 +180,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_count_zero_nonzero_only_is_zero(self):
         self.assertEqual(count_zero([3, -1, 7, -4]), 0)
 
+    def test_count_zero_large_integers(self):
+        self.assertEqual(count_zero([10**18, 0, -(10**18), 0]), 2)
+
     def test_count_nonzero_mixed_values(self):
         self.assertEqual(count_nonzero([3, -1, 0, 7, 0]), 3)
 
