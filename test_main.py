@@ -126,6 +126,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_list_sum_float_values(self):
         self.assertAlmostEqual(list_sum([0.1, 0.2]), 0.3)
 
+    def test_list_sum_large_integers(self):
+        self.assertEqual(list_sum([10**18, -(10**18), 7]), 7)
+
     def test_list_product_basic(self):
         self.assertEqual(list_product([2, 3, 4]), 24)
 
