@@ -240,6 +240,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_count_prime_counts_duplicate_primes_each_time(self):
         self.assertEqual(count_prime([3, 3, 5, 5, 5]), 5)
 
+    def test_count_prime_large_integers(self):
+        self.assertEqual(count_prime([1000003, 1000001]), 1)
+
     def test_count_composite_mixed_values(self):
         self.assertEqual(count_composite([2, 4, 7, 9, 11]), 2)
 
