@@ -222,6 +222,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_count_odd_counts_negative_odds_and_excludes_zero(self):
         self.assertEqual(count_odd([-3, -1, 0, 5]), 3)
 
+    def test_count_odd_large_integers(self):
+        self.assertEqual(count_odd([10**18 + 1, -(2**60 + 1), 10**18, 2**60]), 2)
+
     def test_count_prime_mixed_values(self):
         self.assertEqual(count_prime([2, 4, 7, 9, 11]), 3)
 
