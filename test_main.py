@@ -207,6 +207,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_count_even_counts_negative_evens_and_zero(self):
         self.assertEqual(count_even([-6, -3, 0, 8]), 3)
 
+    def test_count_even_large_integers(self):
+        self.assertEqual(count_even([10**18, 10**18 + 1, -(2**60), 2**60 + 1]), 2)
+
     def test_count_odd_mixed_values(self):
         self.assertEqual(count_odd([1, 2, 3, 4, 5, 6]), 3)
 
