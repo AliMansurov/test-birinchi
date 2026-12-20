@@ -192,6 +192,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_count_nonzero_all_zero_is_zero(self):
         self.assertEqual(count_nonzero([0, 0, 0]), 0)
 
+    def test_count_nonzero_large_integers(self):
+        self.assertEqual(count_nonzero([10**18, 0, -(10**18)]), 2)
+
     def test_count_even_mixed_values(self):
         self.assertEqual(count_even([1, 2, 3, 4, 5, 6]), 3)
 
