@@ -98,6 +98,9 @@ class ArithmeticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "empty list"):
             list_min([])
 
+    def test_list_min_large_integers(self):
+        self.assertEqual(list_min([10**18, -(10**18), 7]), -(10**18))
+
     def test_list_range_basic(self):
         self.assertEqual(list_range([3, 9, -2]), 11)
 
