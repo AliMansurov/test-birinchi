@@ -78,6 +78,9 @@ class ArithmeticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "empty list"):
             list_max([])
 
+    def test_list_max_large_integers(self):
+        self.assertEqual(list_max([10**18, -(10**18), 7]), 10**18)
+
     def test_list_min(self):
         self.assertEqual(list_min([3, 9, -2]), -2)
         self.assertEqual(list_min([-5]), -5)
