@@ -117,6 +117,9 @@ class ArithmeticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "empty list"):
             list_range([])
 
+    def test_list_range_large_integers(self):
+        self.assertEqual(list_range([10**18, -(10**18), 7]), 2 * 10**18)
+
     def test_list_sum_basic(self):
         self.assertEqual(list_sum([1, 2, 3, 4]), 10)
 
