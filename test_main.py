@@ -310,6 +310,9 @@ class ArithmeticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "empty list"):
             list_avg([])
 
+    def test_list_avg_large_integers(self):
+        self.assertEqual(list_avg([10**18, 10**18]), 10**18)
+
     def test_list_median_odd_count(self):
         self.assertEqual(list_median([3, 1, 2]), 2)
 
