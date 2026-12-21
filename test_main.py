@@ -153,6 +153,9 @@ class ArithmeticTests(unittest.TestCase):
     def test_list_product_float_values(self):
         self.assertAlmostEqual(list_product([0.5, 4]), 2.0)
 
+    def test_list_product_large_integers(self):
+        self.assertEqual(list_product([10**18, -(10**18), 7]), -(10**36) * 7)
+
     def test_count_positive_mixed_values(self):
         self.assertEqual(count_positive([3, -1, 0, 7, -4]), 2)
 
