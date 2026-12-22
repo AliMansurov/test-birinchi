@@ -291,6 +291,10 @@ class ArithmeticTests(unittest.TestCase):
         self.assertTrue(is_sorted([-3, -1, 0.5, 2.5]))
         self.assertFalse(is_sorted([-1, -3]))
 
+    def test_is_sorted_large_integers(self):
+        self.assertTrue(is_sorted([-(10**18), 0, 10**18]))
+        self.assertFalse(is_sorted([10**18, -(10**18)]))
+
     def test_list_avg(self):
         self.assertEqual(list_avg([2, 4, 6]), 4)
 
