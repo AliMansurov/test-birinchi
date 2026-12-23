@@ -65,4 +65,4 @@ See `CONTRIBUTING.md` for the contribution guidelines, including running the tes
 
 ## Daily scripts
 
-Small daily example scripts are stored as `daily_script_YYYYMMDD.py` at the repository root. Each one prints a greeting with its date when run directly, for example `python daily_script_20261027.py`. Today's script is `daily_script_20261222.py`.
+Small daily example scripts are stored as `daily_script_YYYYMMDD.py` at the repository root. Each one prints a greeting with its date when run directly, for example `python daily_script_20261027.py`. Today's script is `daily_script_20261223.py`.
